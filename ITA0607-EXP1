@@ -1,0 +1,100 @@
+{
+  "nbformat": 4,
+  "nbformat_minor": 0,
+  "metadata": {
+    "colab": {
+      "provenance": []
+    },
+    "kernelspec": {
+      "name": "python3",
+      "display_name": "Python 3"
+    },
+    "language_info": {
+      "name": "python"
+    }
+  },
+  "cells": [
+    {
+      "cell_type": "code",
+      "source": [
+        "import pandas as pd\n",
+        "\n",
+        "# Create the training dataset\n",
+        "data = {\n",
+        "    'Sky': ['Sunny', 'Sunny', 'Rainy', 'Sunny'],\n",
+        "    'AirTemp': ['Warm', 'Warm', 'Cold', 'Warm'],\n",
+        "    'Humidity': ['Normal', 'High', 'High', 'High'],\n",
+        "    'Wind': ['Strong', 'Strong', 'Strong', 'Strong'],\n",
+        "    'Water': ['Warm', 'Warm', 'Warm', 'Cool'],\n",
+        "    'Forecast': ['Same', 'Same', 'Change', 'Change'],\n",
+        "    'EnjoySport': ['Yes', 'Yes', 'No', 'Yes']\n",
+        "}\n",
+        "\n",
+        "df = pd.DataFrame(data)\n",
+        "\n",
+        "print(\"Training Dataset:\")\n",
+        "print(df)\n",
+        "\n",
+        "# Initialize hypothesis\n",
+        "hypothesis = ['0'] * (len(df.columns) - 1)\n",
+        "\n",
+        "# Apply FIND-S algorithm\n",
+        "for index, row in df.iterrows():\n",
+        "\n",
+        "    if row['EnjoySport'] == 'Yes':\n",
+        "\n",
+        "        for i in range(len(hypothesis)):\n",
+        "\n",
+        "            if hypothesis[i] == '0':\n",
+        "                hypothesis[i] = row.iloc[i]\n",
+        "\n",
+        "            elif hypothesis[i] != row.iloc[i]:\n",
+        "                hypothesis[i] = '?'\n",
+        "\n",
+        "    print(\"\\nTraining Example:\", index + 1)\n",
+        "    print(\"Current Hypothesis:\", hypothesis)\n",
+        "\n",
+        "# Display final hypothesis\n",
+        "print(\"\\nFinal Most Specific Hypothesis:\")\n",
+        "print(hypothesis)"
+      ],
+      "metadata": {
+        "colab": {
+          "base_uri": "https://localhost:8080/"
+        },
+        "id": "wBvABFiTNuIG",
+        "outputId": "13cd6bd7-f47b-488b-866b-b15630f2279b"
+      },
+      "execution_count": 5,
+      "outputs": [
+        {
+          "output_type": "stream",
+          "name": "stdout",
+          "text": [
+            "Training Dataset:\n",
+            "     Sky AirTemp Humidity    Wind Water Forecast EnjoySport\n",
+            "0  Sunny    Warm   Normal  Strong  Warm     Same        Yes\n",
+            "1  Sunny    Warm     High  Strong  Warm     Same        Yes\n",
+            "2  Rainy    Cold     High  Strong  Warm   Change         No\n",
+            "3  Sunny    Warm     High  Strong  Cool   Change        Yes\n",
+            "\n",
+            "Training Example: 1\n",
+            "Current Hypothesis: ['Sunny', 'Warm', 'Normal', 'Strong', 'Warm', 'Same']\n",
+            "\n",
+            "Training Example: 2\n",
+            "Current Hypothesis: ['Sunny', 'Warm', '?', 'Strong', 'Warm', 'Same']\n",
+            "\n",
+            "Training Example: 3\n",
+            "Current Hypothesis: ['Sunny', 'Warm', '?', 'Strong', 'Warm', 'Same']\n",
+            "\n",
+            "Training Example: 4\n",
+            "Current Hypothesis: ['Sunny', 'Warm', '?', 'Strong', '?', '?']\n",
+            "\n",
+            "Final Most Specific Hypothesis:\n",
+            "['Sunny', 'Warm', '?', 'Strong', '?', '?']\n"
+          ]
+        }
+      ]
+    }
+  ]
+}
